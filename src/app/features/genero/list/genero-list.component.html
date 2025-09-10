@@ -1,0 +1,60 @@
+
+<div *ngIf="loading()" class="text-gray-500 mb-2">Carregando gêneros...</div>
+<div class="flex items-center gap-2 mb-4">
+  <input
+    type="text"
+    placeholder="Pesquisar gênero..."
+    class="flex-1 border rounded px-3 py-2"
+    [(ngModel)]="search"
+    (ngModelChange)="search.set($event)"
+  />
+  <button
+    (click)="loadGeneros()"
+    class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition"
+  >
+    Buscar
+  </button>
+</div>
+<table *ngIf="!loading() && !error()" class="w-full border border-gray-200 rounded shadow-sm">
+  <thead class="bg-gray-100">
+    <tr>
+      <th class="px-4 py-2 text-left">Nome</th>
+      <th class="px-4 py-2 text-left">Descrição</th>
+      <th class="px-4 py-2 text-left">Ativo</th>
+      <th class="px-4 py-2 text-left">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let genero of generos()" class="hover:bg-gray-50 border-b border-gray-200">
+      <td class="px-4 py-2">{{ genero.nome }}</td>
+      <td class="px-4 py-2">{{ genero.descricao }}</td>
+      <td class="px-4 py-2">{{ genero.ativo ? 'Sim' : 'Não' }}</td>
+      <td class="px-4 py-2 space-x-2">
+        <button
+          class="bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600"
+          (click)="edit(genero)"
+        >
+          Editar
+        </button>
+        <button
+          class="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600"
+          (click)="delete(genero.id)"
+        >
+          Excluir
+        </button>
+      </td>
+    </tr>
+    <tr *ngIf="generos().length === 0">
+      <td colspan="4" class="px-4 py-2 text-center text-gray-400">
+        Nenhum gênero encontrado.
+      </td>
+    </tr>
+  </tbody>
+</table>
+<mat-paginator
+  [length]="totalElements()"
+  [pageSize]="size()"
+  [pageIndex]="page()"
+  [pageSizeOptions]="[5, 10, 20]"
+  (page)="onPageChange($event)">
+</mat-paginator>
