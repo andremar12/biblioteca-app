@@ -28,7 +28,9 @@
       <td class="px-4 py-2">{{ autor.nome }}</td>
       <td class="px-4 py-2">{{ autor.nacionalidade || '-' }}</td>
       <td class="px-4 py-2">{{ autor.dataNascimento ? (autor.dataNascimento | date:'dd/MM/yyyy') : '-' }}</td>
-      <td class="px-4 py-2">{{ autor.biografia || '-' }}</td>
+      <td class="px-4 py-2 max-w-xs truncate" title="{{ autor.biografia || '' }}">
+        {{ autor.biografia || '-' }}
+      </td>
       <td class="px-4 py-2 space-x-2">
         <button
           class="bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600"

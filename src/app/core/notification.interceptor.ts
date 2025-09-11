@@ -26,11 +26,10 @@ export const notificationInterceptor: HttpInterceptorFn = (req, next) => {
         }
       },
       error: (error: HttpErrorResponse) => {
+        const errorMessage = error.error?.message || error.statusText || 'Erro ao processar requisição';
         if (error.status < 500){
-          const errorMessage = error.error?.message || error.statusText || 'Erro ao processar requisição';
           toastr.warning(errorMessage, 'Atenção');
         }else{
-          const errorMessage = error.error?.message || error.statusText || 'Erro ao processar requisição';
           toastr.error(errorMessage, 'Erro');
         }
       }

@@ -22,7 +22,7 @@ export class AutorFormComponent implements OnInit {
 
   form = this.fb.group({
     nome: ['', [Validators.required, Validators.maxLength(100)]],
-    biografia: [''],
+    biografia: ['', [Validators.maxLength(255)]],
     dataNascimento: [''],
     nacionalidade: ['']
   });

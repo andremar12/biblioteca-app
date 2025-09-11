@@ -66,8 +66,18 @@ export const routes: Routes = [
     loadComponent: () => import('./features/aluno/form/aluno-form.component')
       .then(m => m.AlunoFormComponent)
   },
+  // {
+  //   path: 'emprestimos',
+  //   loadComponent: () => import('./features/livro/emprestimo/emprestimo.component')
+  //     .then(m => m.EmprestimoComponent)
+  // },
+  {
+    path: 'emprestimos/new/:livroId',
+    loadComponent: () => import('./features/emprestimo/emprestimo-form/emprestimo-form.component')
+      .then(m => m.EmprestimoFormComponent)
+  },
   {
     path: '**',
-    redirectTo: 'home'
+    redirectTo: 'livros'
   }
 ];
