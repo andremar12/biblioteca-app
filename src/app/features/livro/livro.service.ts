@@ -16,13 +16,17 @@ export class LivroService {
     return this.http.get<LivroResponse[]>(`${this.apiURL}/all`).pipe(take(1));
   }
 
-  public getAllPaged(search?: string, page: number = 0, size: number = 10): Observable<Page<LivroResponse>> {
+ public getAllPaged(titulo?: string, autorId?: number, page: number = 0, size: number = 10): Observable<Page<LivroResponse>> {
     let params = new HttpParams()
       .set('page', page)
       .set('size', size);
 
-    if (search && search.trim()) {
-      params = params.set('nome', search.trim());
+    if (titulo && titulo.trim()) {
+      params = params.set('titulo', titulo.trim());
+    }
+
+    if (autorId != null) {
+      params = params.set('autorId', autorId.toString());
     }
 
     return this.http

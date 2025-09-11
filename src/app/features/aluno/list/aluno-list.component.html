@@ -1,0 +1,66 @@
+<div *ngIf="loading()" class="text-gray-500 mb-2">
+  Carregando alunos...
+</div>
+<div class="flex items-center gap-2 mb-4">
+  <input
+    type="text"
+    placeholder="Pesquisar aluno..."
+    class="flex-1 border rounded px-3 py-2"
+    [ngModel]="search()"
+    (ngModelChange)="search.set($event)"
+  />
+  <button
+    (click)="loadAlunos()"
+    class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition"
+  >
+    Buscar
+  </button>
+</div>
+<table *ngIf="!loading() && !error()" class="w-full border border-gray-200 rounded shadow-sm">
+  <thead class="bg-gray-100">
+    <tr>
+      <th class="px-4 py-2 text-left">Nome</th>
+      <th class="px-4 py-2 text-left">Matrícula</th>
+      <th class="px-4 py-2 text-left">Email</th>
+      <th class="px-4 py-2 text-left">Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let aluno of alunos()" class="hover:bg-gray-50 border-b border-gray-200">
+      <td class="px-4 py-2">{{ aluno.nome }}</td>
+      <td class="px-4 py-2">{{ aluno.matricula }}</td>
+      <td class="px-4 py-2">{{ aluno.email }}</td>
+      <td class="px-4 py-2 space-x-2">
+        <button
+          class="bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600"
+          (click)="edit(aluno)"
+        >
+          Editar
+        </button>
+        <button
+          class="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600"
+          (click)="delete(aluno.id)"
+        >
+          Excluir
+        </button>
+      </td>
+    </tr>
+
+    <tr *ngIf="alunos().length === 0">
+      <td colspan="4" class="px-4 py-2 text-center text-gray-400">
+        Nenhum aluno encontrado.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<mat-paginator
+  *ngIf="totalElements() > 0"
+  [length]="totalElements()"
+  [pageSize]="size()"
+  [pageIndex]="page()"
+  [pageSizeOptions]="[5, 10, 20]"
+  (page)="onPageChange($event)"
+>
+</mat-paginator>
+

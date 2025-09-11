@@ -22,6 +22,10 @@ import { RouterModule } from '@angular/router';
          class="block px-3 py-2 rounded-lg transition hover:bg-blue-100">
         Gêneros
       </a>
+      <a [routerLink]="['/alunos']" routerLinkActive="active"
+         class="block px-3 py-2 rounded-lg transition hover:bg-blue-100">
+        Alunos
+      </a>
     </nav>
   </aside>
   `,

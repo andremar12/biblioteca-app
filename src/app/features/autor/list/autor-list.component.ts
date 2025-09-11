@@ -55,9 +55,18 @@ export class AutorListComponent implements OnInit {
     if (!confirm('Deseja realmente excluir este autor?')) return;
     this.loading.set(true);
     this.autorService.delete(id).subscribe({
-      next: () => this.autores.update(list => list.filter(g => g.id !== id)),
-      error: (err) => alert(err?.message || 'Erro ao excluir'),
-      complete: () => this.loading.set(false)
+      next: () => {
+        this.loading.set(false);
+        this.autores.update(list => list.filter(g => g.id !== id));
+      },
+      error: () => {
+        this.loading.set(false)
+        this.loadAutores()
+      },
+      complete: () => {
+        this.loading.set(false)
+        this.loadAutores()
+      }
     });
   }
 }

@@ -1,6 +1,11 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
+  {
+    path: 'home',
+    loadComponent: () => import('./features/home/home.component')
+      .then(m => m.HomeComponent)
+  },
   { 
     path: 'generos', 
     loadComponent: () => import('./features/genero/genero.component')
@@ -47,7 +52,22 @@ export const routes: Routes = [
       .then(m => m.LivroFormComponent)
   },
   {
+    path: 'alunos',
+    loadComponent: () => import('./features/aluno/aluno.component')
+      .then(m => m.AlunoComponent)
+  },
+  {
+    path: 'alunos/new',
+    loadComponent: () => import('./features/aluno/form/aluno-form.component')
+      .then(m => m.AlunoFormComponent)
+  },
+  {
+    path: 'alunos/:id/update',
+    loadComponent: () => import('./features/aluno/form/aluno-form.component')
+      .then(m => m.AlunoFormComponent)
+  },
+  {
     path: '**',
-    redirectTo: 'generos'
+    redirectTo: 'home'
   }
 ];

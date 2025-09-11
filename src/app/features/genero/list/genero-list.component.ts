@@ -57,9 +57,18 @@ export class GeneroListComponent implements OnInit {
     if (!confirm('Deseja realmente excluir este gênero?')) return;
     this.loading.set(true);
     this.generoService.delete(id).subscribe({
-      next: () => this.generos.update(list => list.filter(g => g.id !== id)),
-      error: (err) => alert(err?.message || 'Erro ao excluir'),
-      complete: () => this.loading.set(false)
+      next: () => {
+        this.loading.set(false);
+        this.generos.update(list => list.filter(g => g.id !== id));
+      },
+      error: () => {
+        this.loading.set(false)
+        this.loadGeneros()
+      },
+      complete: () => {
+        this.loading.set(false)
+        this.loadGeneros()
+      }
     });
   }
 }
