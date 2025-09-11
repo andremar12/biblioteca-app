@@ -55,9 +55,18 @@ export class AlunoListComponent implements OnInit {
     if (!confirm('Deseja realmente excluir este aluno?')) return;
     this.loading.set(true);
     this.alunoService.delete(id).subscribe({
-      next: () => this.alunos.update(list => list.filter(g => g.id !== id)),
-      error: (err) => alert(err?.message || 'Erro ao excluir'),
-      complete: () => this.loading.set(false)
+      next: () => {
+        this.loading.set(false);
+        this.alunos.update(list => list.filter(g => g.id !== id));
+      },
+      error: () => {
+        this.loading.set(false)
+        this.loadAlunos()
+      },
+      complete: () => {
+        this.loading.set(false)
+        this.loadAlunos()
+      }
     });
   }
 }
